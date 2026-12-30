@@ -606,6 +606,10 @@ a.post{color:inherit}
 
 /* Versión de prueba (link provisional para la clienta) */
 body.prueba .rev{display:inline-block!important}
-.workbar.prueba{padding:8px 18px}
+.workbar.prueba{padding:6px 14px;left:20px;bottom:20px;transform:none}
 .workbar.prueba .k{color:rgba(255,255,255,.78)}
-@media(max-width:760px){.workbar.prueba{bottom:auto;top:8px;left:auto;right:76px;transform:none;padding:6px 12px}.workbar.prueba b{font-size:.6rem}.workbar.prueba .k{display:none}}
+@media(max-width:760px){.workbar.prueba{bottom:auto!important;top:62px;left:auto;right:68px;transform:none;padding:4px 9px}.workbar.prueba b{font-size:.54rem;letter-spacing:.06em}.workbar.prueba .k{display:none}}
+
+/* Revisión en vivo 30 dic: servicios dentro del primer pantallazo en laptop */
+@media(min-width:821px){.hero .wrap{padding-top:130px!important;padding-bottom:34px!important}.hero .gold-rule{margin:1.2rem 0}.hero-svc{margin-top:1.6rem!important}}
+@media(min-width:821px) and (max-height:820px){.hero .wrap{padding-top:108px!important}.hero h1{font-size:clamp(2.6rem,5.4vw,4.2rem)}.hero p.hero-long{margin-top:.8rem}.hero-cta{margin-top:1.3rem}}
