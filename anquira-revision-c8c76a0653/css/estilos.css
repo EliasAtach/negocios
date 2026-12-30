@@ -608,4 +608,4 @@ a.post{color:inherit}
 body.prueba .rev{display:inline-block!important}
 .workbar.prueba{padding:8px 18px}
 .workbar.prueba .k{color:rgba(255,255,255,.78)}
-@media(max-width:760px){.workbar.prueba{bottom:84px}.workbar.prueba .k{display:none}}
+@media(max-width:760px){.workbar.prueba{bottom:auto;top:8px;left:auto;right:76px;transform:none;padding:6px 12px}.workbar.prueba b{font-size:.6rem}.workbar.prueba .k{display:none}}
