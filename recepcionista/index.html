@@ -7,7 +7,11 @@
 <meta name="description" content="Llame desde su celular y escuche cómo una recepcionista virtual contesta, resuelve dudas y agenda citas.">
 <meta property="og:title" content="Llame y escuche a la recepcionista virtual">
 <meta property="og:description" content="Demostración en vivo: contesta, resuelve dudas y agenda citas. Toma 2 minutos.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://eliasatach.github.io/portafolio/recepcionista-virtual/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://eliasatach.github.io/portafolio/recepcionista-virtual/">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f5f0e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,7 +74,7 @@ h1 em{color:var(--teal);font-style:italic}
 .alert{display:none;margin-top:12px;background:#fff4e5;border:1px solid #f1d2a3;color:#6b4a12;border-radius:14px;padding:12px 14px;font-size:15px}
 .alert.show{display:block}
 
-.transcript{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;max-height:280px;overflow-y:auto;display:none;flex-direction:column;gap:8px}
+.transcript{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;max-height:min(280px,38vh);overflow-y:auto;display:none;flex-direction:column;gap:8px}
 .has-msgs .transcript{display:flex}
 .bub{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.4;animation:pop .22s ease-out}
 .bub.ai{background:#eef2ef;align-self:flex-start;border-bottom-left-radius:5px}
@@ -92,6 +96,31 @@ h1 em{color:var(--teal);font-style:italic}
 .summary dd{font-weight:600}
 .summary small{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 
+
+/* v3 */
+.callhead{min-height:64px}
+.doc{flex:none;width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 14px rgba(20,32,28,.18)}
+.who{min-width:0}
+.status{min-width:84px;white-space:nowrap;height:24px;line-height:24px}
+.agent{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--teal-soft);border-radius:16px;padding:10px 12px}
+.agent .logo{width:40px;height:40px;border-radius:12px;font-size:18px}
+.agent .logo .ring{inset:-5px;border-radius:15px}
+.agent p{font-size:14px;color:var(--muted);line-height:1.35}
+.agent p b{color:var(--ink);font-size:15px}
+.tip{display:none;font-size:15px;color:var(--muted);text-align:center;max-width:360px}
+.tip b{color:var(--ink);font-weight:600}
+.busy .note,.live .note,.busy .ideas,.live .ideas{display:none}
+.live .tip{display:block}
+.notif{position:absolute;left:12px;right:12px;top:12px;z-index:5;display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:11px 13px;box-shadow:0 14px 36px rgba(20,32,28,.22);transform:translateY(-140%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.notif.show{transform:none;opacity:1}
+.notif .ic{flex:none;width:34px;height:34px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px}
+.notif .tx{font-size:14px;line-height:1.35}
+.notif .tx small{display:block;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.02em}
+.rise{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.more{margin-top:8px}
+.who b,.who span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:480px){.status{min-width:58px;font-size:14px}.doc{width:52px;height:52px}}
 /* Resto */
 .photo{border-radius:24px;overflow:hidden;position:relative;aspect-ratio:16/10;background:#ddd}
 .photo img{width:100%;height:100%;object-fit:cover}
@@ -109,7 +138,9 @@ footer{margin-top:22px;font-size:14px;color:var(--muted);line-height:1.5}
   .wrap{padding:28px 28px 64px}
   .hero{grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
   .callcol{position:sticky;top:24px;grid-row:1 / span 2;grid-column:2}
-  .points{grid-template-columns:repeat(3,1fr)}
+  .points{grid-template-columns:repeat(3,1fr);margin-top:36px}
+  .next{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px 34px}
+  .next p{max-width:460px;margin-top:0}
   .callcard{padding:24px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -126,16 +157,21 @@ footer{margin-top:22px;font-size:14px;color:var(--muted);line-height:1.5}
 
   <section class="hero">
     <div>
-      <h1>Llame al consultorio. <em>Le contesta la recepcionista virtual.</em></h1>
-      <p class="sub">Hable como si fuera paciente: pregunte precios, pida una cita o diga que le duele una muela. Toma unos 2 minutos.</p>
+      <h1 class="rise" style="--d:.05s">Llame al consultorio. <em>Le contesta la recepcionista virtual.</em></h1>
+      <p class="sub rise" style="--d:.2s">Hable como si fuera paciente: pregunte precios, pida una cita o diga que le duele una muela. Toma unos 2 minutos.</p>
     </div>
 
     <div class="callcol">
-      <div class="callcard" id="card">
+      <div class="callcard rise" id="card" style="--d:.35s">
+        <div class="notif" id="notif" aria-hidden="true"><div class="ic">✓</div><div class="tx"><small>AGENDA DEL CONSULTORIO · AHORA</small><b>Nueva cita:</b> <span id="nTxt"></span></div></div>
         <div class="callhead">
-          <div class="logo" aria-hidden="true">M<span class="ring"></span><span class="ring r2"></span></div>
+          <img class="doc" src="img/doctora.jpg" alt="" width="120" height="120">
           <div class="who"><b>Consultorio Dental</b><span>Dra. Mariana Ramírez · Polanco</span></div>
           <div class="status" id="status" aria-live="polite">Lista</div>
+        </div>
+        <div class="agent">
+          <div class="logo" aria-hidden="true">S<span class="ring"></span><span class="ring r2"></span></div>
+          <p><b>Le contesta Sofía</b><br>Asistente virtual (inteligencia artificial), no una persona</p>
         </div>
         <div class="wave" id="wave" aria-hidden="true"></div>
 
@@ -148,6 +184,7 @@ footer{margin-top:22px;font-size:14px;color:var(--muted);line-height:1.5}
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="transform:rotate(135deg)"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
             <span id="hangTxt">Colgar</span>
           </button>
+          <p class="tip">Pruebe decir: <b>«Quiero una cita el martes en la tarde»</b></p>
           <p class="note" id="note">Es una demostración: <b>use un nombre y un teléfono inventados</b>. Su celular le pedirá permiso para el micrófono; toque «Permitir».</p>
         </div>
 
@@ -177,25 +214,27 @@ footer{margin-top:22px;font-size:14px;color:var(--muted);line-height:1.5}
       </div>
     </div>
 
-    <div>
+    <div class="rise" style="--d:.5s">
       <figure class="photo">
         <img src="img/recepcion.jpg" alt="Sala de espera de un consultorio dental" width="1400" height="906" loading="lazy">
         <figcaption>Su recepción, atendida también de noche</figcaption>
       </figure>
 
-      <div class="points">
-        <div class="pt"><b>Contesta a cualquier hora</b><p>Atiende las llamadas que hoy se quedan sin contestar: en la noche, en fin de semana o cuando todos están ocupados.</p></div>
-        <div class="pt"><b>Agenda la cita</b><p>Ofrece horarios libres, anota los datos y, en el servicio real, le manda al paciente su confirmación por WhatsApp.</p></div>
-        <div class="pt"><b>Pasa con su equipo</b><p>En el servicio real, si el paciente lo pide o es algo médico, la llamada pasa a una persona.</p></div>
-      </div>
-
-      <div class="next">
-        <h2>¿Le gustaría una así, con el nombre y los horarios de su consultorio?</h2>
-        <p>Conteste el mensaje con el que le llegó este enlace y se la preparamos para que la escuche antes de decidir.</p>
-      </div>
-
-      <footer>Consultorio, precios y agenda de ejemplo. La recepcionista se presenta como asistente virtual. En esta demostración no se guarda ninguna cita real.</footer>
     </div>
+  </section>
+  <section class="more">
+    <div class="points">
+      <div class="pt"><b>Contesta a cualquier hora</b><p>Atiende las llamadas que hoy se quedan sin contestar: en la noche, en fin de semana o cuando todos están ocupados.</p></div>
+      <div class="pt"><b>Agenda la cita</b><p>Ofrece horarios libres, anota los datos y, en el servicio real, le manda al paciente su confirmación por WhatsApp.</p></div>
+      <div class="pt"><b>Pasa con su equipo</b><p>En el servicio real, si el paciente lo pide o es algo médico, la llamada pasa a una persona.</p></div>
+    </div>
+
+    <div class="next">
+      <h2>¿Le gustaría una así, con el nombre y los horarios de su consultorio?</h2>
+      <p>Conteste el mensaje con el que le llegó este enlace y se la preparamos para que la escuche antes de decidir.</p>
+    </div>
+
+    <footer>Consultorio, precios y agenda de ejemplo. La recepcionista se presenta como asistente virtual. En esta demostración no se guarda ninguna cita real. La voz y la conversación las procesa un servicio externo de inteligencia artificial, por eso pedimos no decir datos reales.</footer>
   </section>
 </div>
 
@@ -208,15 +247,18 @@ const LIBS = [
 const MAX_SECONDS = 240, CONNECT_TIMEOUT = 15000;
 const $ = id => document.getElementById(id);
 const card = $("card"), status = $("status"), tr = $("transcript"), alertBox = $("alert");
-const callBtn = $("callBtn"), hangBtn = $("hangBtn");
+const callBtn = $("callBtn"), hangBtn = $("hangBtn"), summary = $("summary"), notif = $("notif");
 const wave = $("wave");
 for (let i = 0; i < 22; i++) wave.appendChild(document.createElement("i"));
 const bars = [...wave.children];
 
 let Conversation = null, conv = null, busy = false, userEnded = false;
+let attempt = 0;                       // cada intento de llamada tiene su número
 let t0 = 0, timer = null, raf = null, connectTimer = null, gotCita = false;
 
-const inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|TikTok|Snapchat/i.test(navigator.userAgent);
+const ua = navigator.userAgent;
+const inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|TikTok|Snapchat/i.test(ua);
+const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 if (inApp) showAlert("Para poder hablar, abra esta página en Chrome o Safari: toque el menú ⋯ y elija «Abrir en el navegador».");
 
 function showAlert(msg){ alertBox.textContent = msg; alertBox.classList.add("show"); }
@@ -229,6 +271,23 @@ function bubble(text, who){
   tr.appendChild(b); tr.scrollTop = tr.scrollHeight;
 }
 
+/* ---- Sonidos: tono de llamada (425 Hz, como en México) y aviso de cita ---- */
+let actx = null, ringTimer = null;
+function audio(){ try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch (e) {} return actx; }
+function beep(freq, start, dur, vol){
+  const a = audio(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.frequency.value = freq; o.type = "sine";
+  g.gain.setValueAtTime(0, a.currentTime + start);
+  g.gain.linearRampToValueAtTime(vol, a.currentTime + start + 0.03);
+  g.gain.setValueAtTime(vol, a.currentTime + start + dur - 0.05);
+  g.gain.linearRampToValueAtTime(0, a.currentTime + start + dur);
+  o.connect(g).connect(a.destination); o.start(a.currentTime + start); o.stop(a.currentTime + start + dur + 0.05);
+}
+function ringStart(){ ringStop(); beep(425, 0, 1, 0.08); ringTimer = setInterval(() => beep(425, 0, 1, 0.08), 4000); }
+function ringStop(){ clearInterval(ringTimer); ringTimer = null; }
+function ding(){ beep(880, 0, 0.14, 0.09); beep(1320, 0.13, 0.22, 0.07); }
+
 async function loadLib(){
   if (Conversation) return Conversation;
   for (const url of LIBS) {
@@ -238,18 +297,22 @@ async function loadLib(){
 }
 
 function loop(){
-  let lvl = 0;
-  try { if (conv && conv.getOutputVolume) lvl = conv.getOutputVolume(); } catch (e) {}
+  let out = 0, inp = 0;
+  try { if (conv) { out = conv.getOutputVolume ? conv.getOutputVolume() : 0; inp = conv.getInputVolume ? conv.getInputVolume() : 0; } } catch (e) {}
+  const speaking = card.classList.contains("speaking");
+  const lvl = Math.min(1, speaking ? out : inp);
   const now = Date.now();
   bars.forEach((b, i) => {
-    const base = card.classList.contains("speaking") ? 10 + lvl * 80 : 4 + lvl * 40;
-    b.style.height = Math.max(5, Math.min(32, base * (0.5 + Math.abs(Math.sin(now/170 + i*0.7)) * 0.8))) + "px";
+    const shape = 0.35 + Math.abs(Math.sin(now/190 + i*0.65)) * 0.65;
+    const h = 5 + lvl * 26 * shape + (speaking ? 2 : 0);
+    b.style.height = Math.min(30, h).toFixed(1) + "px";
   });
   raf = requestAnimationFrame(loop);
 }
 
 function setIdle(label){
   busy = false;
+  ringStop();
   card.classList.remove("busy","live","speaking");
   callBtn.disabled = false;
   $("callTxt").textContent = label || "Llamar de nuevo";
@@ -257,13 +320,30 @@ function setIdle(label){
   bars.forEach(b => b.style.height = "6px");
 }
 
+function micHelp(){
+  if (inApp) return "Este navegador no deja usar el micrófono. Abra la página en Chrome o Safari (menú ⋯ → «Abrir en el navegador»).";
+  if (isIOS) return "Necesitamos el micrófono para hablar. En iPhone: toque «aA» junto a la dirección de la página → «Ajustes del sitio web» → Micrófono → «Permitir», y vuelva a intentar.";
+  return "Necesitamos el micrófono para hablar. Toque el candado junto a la dirección de la página, permita el micrófono y vuelva a intentar.";
+}
+
+/* Cancela el intento en curso (antes de que conteste). */
+function cancelAttempt(label, statusTxt){
+  attempt++;                                    // invalida todo lo que siga llegando del intento viejo
+  const c = conv; conv = null;
+  if (c) { try { c.endSession(); } catch (e) {} }
+  setIdle(label); status.textContent = statusTxt;
+}
+
 async function start(){
   if (busy) return;
-  busy = true; userEnded = false; gotCita = false;
+  const my = ++attempt;
+  const stale = () => my !== attempt;
+  busy = true; userEnded = false; gotCita = false; t0 = 0;
+  audio();                                      // se crea con el toque del usuario
   callBtn.disabled = true; callBtn.classList.remove("pulse");
   hideAlert();
   tr.innerHTML = ""; card.classList.remove("has-msgs");
-  $("summary").classList.remove("show");
+  summary.classList.remove("show"); notif.classList.remove("show");
   card.classList.add("busy");
   $("hangTxt").textContent = "Cancelar";
   status.textContent = "Llamando…";
@@ -273,91 +353,112 @@ async function start(){
     const s = await navigator.mediaDevices.getUserMedia({ audio: true });
     s.getTracks().forEach(t => t.stop());
   } catch (e) {
+    if (stale()) return;
     setIdle("Llamar ahora"); callBtn.classList.add("pulse"); status.textContent = "Sin micrófono";
-    showAlert(inApp
-      ? "Este navegador no deja usar el micrófono. Abra la página en Chrome o Safari (menú ⋯ → «Abrir en el navegador»)."
-      : "Necesitamos el micrófono para hablar. Toque el candado junto a la dirección de la página, permita el micrófono y vuelva a intentar.");
+    showAlert(micHelp());
     return;
   }
+  if (stale()) return;
+  ringStart();
 
   // 2) Librería de voz
   try { await loadLib(); }
   catch (e) {
+    if (stale()) return;
     setIdle("Intentar de nuevo"); status.textContent = "Sin conexión";
     showAlert("No se pudo cargar la llamada. Revise su internet y vuelva a intentar.");
     return;
   }
+  if (stale()) return;
 
   // 3) Conectar, con límite de espera
-  connectTimer = setTimeout(async () => {
-    if (card.classList.contains("live")) return;
-    userEnded = true;
-    try { if (conv) await conv.endSession(); } catch (e) {}
-    setIdle("Intentar de nuevo"); status.textContent = "Sin respuesta";
+  connectTimer = setTimeout(() => {
+    if (stale() || card.classList.contains("live")) return;
+    cancelAttempt("Intentar de nuevo", "Sin respuesta");
     showAlert("La llamada tardó demasiado en conectar. Revise su internet y vuelva a intentar.");
   }, CONNECT_TIMEOUT);
 
+  let session = null;
   try {
-    conv = await Conversation.startSession({
+    session = await Conversation.startSession({
       agentId: AGENT_ID,
       connectionType: "webrtc",
       clientTools: {
         registrar_cita: (p) => {
+          if (stale()) return "Llamada terminada.";
           if (gotCita) return "La cita ya estaba registrada.";
           gotCita = true;
+          const cuando = [p.dia, p.hora].filter(Boolean).join(", ") || "—";
           $("sNombre").textContent = p.nombre || "—";
           $("sTrat").textContent = p.tratamiento || "—";
-          $("sCuando").textContent = [p.dia, p.hora].filter(Boolean).join(", ") || "—";
+          $("sCuando").textContent = cuando;
           $("sTel").textContent = p.telefono || "—";
-          $("summary").classList.add("show");
+          $("nTxt").textContent = (p.nombre || "Paciente") + " · " + (p.tratamiento || "") + " · " + cuando;
+          summary.classList.add("show");
+          notif.classList.add("show"); ding();
+          setTimeout(() => notif.classList.remove("show"), 5000);
+          summary.scrollIntoView({ behavior: "smooth", block: "nearest" });
           return "Cita registrada.";
         }
       },
       onConnect: () => {
-        clearTimeout(connectTimer);
+        if (stale()) return;
+        clearTimeout(connectTimer); ringStop();
         card.classList.remove("busy"); card.classList.add("live");
         $("hangTxt").textContent = "Colgar";
         t0 = Date.now();
         status.textContent = "0:00";
         timer = setInterval(() => {
+          if (stale()) return;
           const s = Math.floor((Date.now() - t0) / 1000);
           status.textContent = fmt(s);
-          if (s >= MAX_SECONDS) { userEnded = true; showAlert("La demostración dura máximo 4 minutos. Puede volver a llamar cuando quiera."); conv && conv.endSession(); }
+          if (s >= MAX_SECONDS) { userEnded = true; showAlert("La demostración dura máximo 4 minutos. Puede volver a llamar cuando quiera."); if (conv) conv.endSession(); }
         }, 1000);
         cancelAnimationFrame(raf); loop();
       },
-      onDisconnect: () => {
+      onDisconnect: (details) => {
+        if (stale()) return;
         const dur = t0 ? Math.floor((Date.now() - t0) / 1000) : 0;
         const wasLive = card.classList.contains("live");
+        const reason = details && details.reason;
         setIdle("Llamar de nuevo");
-        status.textContent = wasLive ? "Terminó · " + fmt(dur) : "Lista";
-        if (wasLive && !userEnded && dur < 8) showAlert("Se cortó la llamada. Puede volver a llamar.");
         conv = null; t0 = 0;
+        if (!wasLive) {
+          status.textContent = "Sin conexión";
+          showAlert("No se pudo conectar la llamada. Vuelva a intentar en un momento.");
+        } else if (reason === "error" && !userEnded) {
+          status.textContent = "Se cortó · " + fmt(dur);
+          showAlert("Se cortó la llamada por un problema de conexión. Puede volver a llamar.");
+        } else {
+          status.textContent = "Terminó · " + fmt(dur);
+        }
       },
       onError: (m) => { console.error(m); },
-      onModeChange: ({ mode }) => card.classList.toggle("speaking", mode === "speaking"),
+      onModeChange: ({ mode }) => { if (!stale()) card.classList.toggle("speaking", mode === "speaking"); },
       onMessage: ({ message, source, role }) => {
-        if (!message) return;
+        if (stale() || !message) return;
         const who = (role || source) === "user" ? "user" : "ai";
         bubble(message, who);
       }
     });
-    if (userEnded && !card.classList.contains("live")) { try { await conv.endSession(); } catch (e) {} conv = null; }
   } catch (e) {
     console.error(e);
+    if (stale()) return;
     clearTimeout(connectTimer);
     setIdle("Intentar de nuevo"); status.textContent = "Sin conexión";
     showAlert("No se pudo conectar la llamada. Vuelva a intentar en un momento.");
+    return;
   }
+  if (stale()) { try { await session.endSession(); } catch (e) {} return; }   // se canceló mientras conectaba
+  conv = session;
 }
 
 callBtn.addEventListener("click", start);
-hangBtn.addEventListener("click", async () => {
-  userEnded = true;
-  if (conv) { try { await conv.endSession(); } catch (e) {} }
-  else { clearTimeout(connectTimer); setIdle("Llamar ahora"); status.textContent = "Lista"; }
+hangBtn.addEventListener("click", () => {
+  if (card.classList.contains("live") && conv) { userEnded = true; conv.endSession(); }
+  else cancelAttempt("Llamar ahora", "Lista");
 });
-window.addEventListener("pagehide", () => { if (conv) conv.endSession(); });
+window.addEventListener("pagehide", () => { attempt++; if (conv) conv.endSession(); });
 </script>
 </body>
 </html>
