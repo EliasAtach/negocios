@@ -759,7 +759,7 @@ function showAlert(m){ alertBox.textContent = m; alertBox.classList.add("show");
 function hideAlert(){ alertBox.classList.remove("show"); }
 const fmt = s => Math.floor(s/60) + ":" + String(s%60).padStart(2, "0");
 function bubble(text, who){ $("trd").classList.add("has"); const b = document.createElement("div"); b.className = "bub " + who; b.textContent = text; trbox.appendChild(b); trbox.scrollTop = trbox.scrollHeight; }
-$("heroCta").addEventListener("click", e => { e.preventDefault(); $("voz").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); setTimeout(() => { callBtn.focus({ preventScroll: true }); start(); }, reduce ? 0 : 450); });
+$("heroCta").addEventListener("click", e => { e.preventDefault(); $("voz").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); start(); setTimeout(() => callBtn.focus({ preventScroll: true }), 450); });
 
 let actx = null, ringTimer = null, ringNode = null;
 function audio(){ try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch (e) {} return actx; }
