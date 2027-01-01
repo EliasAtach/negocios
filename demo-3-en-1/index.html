@@ -284,6 +284,9 @@ h1 em,h2 em{font-style:italic;color:var(--sage)}
 .solo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px;font-size:14.5px;color:var(--muted)}
 .solo button{font-size:14px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line2);padding:6px 0;min-height:36px}
 .solo button.on{color:var(--sage);border-color:var(--sage)}
+.extra{margin-top:12px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+.extra::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--champ);margin-top:8px}
+.extra b{color:var(--ink);font-weight:600}
 .order{margin-top:28px;display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:center;background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px 24px;box-shadow:var(--shadow)}
 @media (min-width:920px){.order{grid-template-columns:minmax(0,1fr) auto}}
 .order .tot{font-family:var(--serif);font-size:40px;line-height:1}
@@ -468,6 +471,7 @@ footer{padding:40px 0 60px;font-size:13px;color:var(--faint);max-width:760px}
       </div>
     </div>
     <div class="solo" id="solo">¿Solo un asistente, sin agenda? <strong data-price="solo"></strong> al mes. <button type="button" data-v="voz">Solo voz</button><button type="button" data-v="whatsapp">Solo WhatsApp</button></div>
+    <p class="extra">Sin costos ocultos. Si un mes pasa del límite: <b>$5 por minuto extra</b> y <b>$250 por cada 100 conversaciones extra</b>, más IVA. Le avisamos antes de llegar.</p>
     <div class="order" aria-live="polite">
       <div>
         <div class="tot" id="tot">—</div>
