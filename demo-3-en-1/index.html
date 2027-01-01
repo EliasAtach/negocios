@@ -200,7 +200,7 @@ details.tr summary::-webkit-details-marker{display:none}
 /* 4. Planes */
 .plans{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .plan{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:15px 16px;cursor:pointer;transition:border-color .2s,background .2s}
-.plan input{width:24px;height:24px;accent-color:var(--teal);grid-row:1 / span 2;align-self:center}
+.plan input{width:24px;height:24px;accent-color:var(--teal);grid-row:1 / span 2;align-self:start;margin-top:1px}
 .plan b{display:block;font-size:17px}
 .plan span{display:block;font-size:14px;color:var(--muted);line-height:1.35}
 .plan strong{grid-column:2;font-size:18px;white-space:nowrap}
@@ -264,7 +264,7 @@ footer{padding:28px 0 40px;font-size:13.5px;color:var(--muted);line-height:1.55}
   </div>
   <figure class="hphoto">
     <img src="img/recepcion.jpg" alt="Sala de espera de un consultorio dental" width="1400" height="906">
-    <span class="nc">📞 Llamada atendida · 1:48</span>
+    <span class="nc"><svg viewBox="0 0 24 24" width="13" height="13" fill="#fff" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Llamada atendida · 1:48</span>
     <div class="nt" aria-hidden="true"><i>✓</i><div><b>Cita confirmada por WhatsApp</b><span>Limpieza · martes 17:30</span></div></div>
   </figure>
 </header>
@@ -605,6 +605,9 @@ function intentOf(t){
   if (/tarjeta|pago|pagar|efectivo|transfer|seguro|factura|meses sin/.test(t)) return "pay";
   if (/persona|humano|alguien|recepcion|hablar con|llamar/.test(t)) return "human";
   if (/recordatorio/.test(t)) return "reminder";
+  if (/\b(nin[oa]s?|hij[oa]s?|bebes?|infantil|pediatr)/.test(t)) return "kids";
+  if (/^\W*(ok |muy )?(muchas )?(gracias|adios|bye|hasta luego|nos vemos)/.test(t) || /^\W*(ok|listo|perfecto)?\W*gracias\W*$/.test(t)) return "thanks";
+  if (/^(hola|buen|que tal|saludos)?.{0,25}\b(informacion|informes|info|dudas?|pregunta)\b/.test(t) && !findTrat(t) && !findDay(t) && !findHour(t)) return "info";
   return null;
 }
 function handleIntent(it){
@@ -613,6 +616,9 @@ function handleIntent(it){
   if (it === "pay") return say("Aceptamos tarjeta de crédito y débito, transferencia y hasta 12 meses sin intereses con bancos participantes. Damos factura y el reporte para su seguro de gastos médicos. (Datos de ejemplo)", [{ label: "Quiero una cita" }, { label: "Precios" }]);
   if (it === "human") return say("Con gusto. Le paso con Lupita de recepción y le escribe en unos minutos. 🙌\n(En la demostración, aquí termina esta parte.)", [{ label: "Mejor agendo aquí", say: "Quiero una cita" }]);
   if (it === "reminder") return showReminder();
+  if (it === "kids") return say("Sí, atendemos niños desde los 3 años con odontopediatra. (Datos de ejemplo) ¿Le agendo una cita?", [{ label: "Sí, quiero una cita" }, { label: "Precios" }]);
+  if (it === "thanks") { flow = null; const a = waCita && appts.includes(waCita) ? waCita : null; return say("¡Con gusto" + (a ? ", " + esc(a.name.split(" ")[0]) : "") + "! Aquí estoy para lo que necesite. 🦷", a ? [{ label: "Ver la agenda ↓", act: () => $("agenda").scrollIntoView() }] : MENU); }
+  if (it === "info") return say("¡Con gusto! ¿Sobre qué le doy información?", MENU);
   if (it === "cancel") return startCancel();
   if (it === "move" || it === "cancelOrMove") { const a = mine(); if (!a) return askWhose(it === "move" ? "move" : "either"); if (it === "move") return reschedule(a); return say("Tengo su cita:" + card(a) + "¿Qué quiere hacer?", [{ label: "Cambiar horario", act: () => reschedule(a) }, { label: "Cancelarla", act: () => confirmCancel(a) }]); }
 }
@@ -652,7 +658,7 @@ function route(txt){
     if (it) return handleIntent(it);
     return say("¿Se la confirmo? Toque «Sí, confirmo» o «Cambiar día».", [{ label: "Sí, confirmo" }, { label: "Cambiar día", act: () => askDay() }]);
   }
-  if (it) { const was = flow; handleIntent(it); if (was && /^(price|where|pay)$/.test(it)) { const back = say("¿Seguimos con su cita?", [{ label: "Sí, seguimos", act: () => nextStep() }, { label: "Ahora no", act: () => { flow = null; draft = {}; say("Cuando guste, aquí estoy. 👋", MENU); } }]); flow = was; return back; } return; }
+  if (it) { const was = flow; handleIntent(it); if (was && /^(price|where|pay|kids)$/.test(it)) { const back = say("¿Seguimos con su cita?", [{ label: "Sí, seguimos", act: () => nextStep() }, { label: "Ahora no", act: () => { flow = null; draft = {}; say("Cuando guste, aquí estoy. 👋", MENU); } }]); flow = was; return back; } return; }
   if (collect(txt, t)) return nextStep();
   if (/\b(cita|agend|apart|reserv|quiero|quisiera|necesito)\b/.test(t)) return nextStep();
   if (/^(hola|buen|que tal|saludos|informes|informacion)/.test(t)) return say("¡Hola! ¿En qué le ayudo?", MENU);
@@ -694,11 +700,13 @@ function askDay(){
   const opts = days.map((d, i) => i).filter(i => freeOf(i).length).slice(0, 5);
   return say("¿Qué día le queda mejor?", opts.map(i => ({ label: dayLabel(i).replace(/^hoy /, "Hoy · "), act: () => { draft.day = i; nextStep(); } })));
 }
+let hourDay = null;
 function askHour(prefix, list){
-  flow = "hour";
+  if (flow === "hour" && !prefix && !list && hourDay === draft.day) return say("Elija uno de estos horarios o escríbame otra hora (por ejemplo, «a las 11»).", freeOf(draft.day).map(t => ({ label: t, act: () => { draft.slot = t; nextStep(); } })));
+  flow = "hour"; hourDay = draft.day;
   const free = list && list.length ? list : freeOf(draft.day);
   if (!free.length) { draft.day = null; return say(prefix + "Ese día ya está lleno 😕").then(() => askDay()); }
-  return say(prefix + "Para el " + esc(dayLabel(draft.day)) + " tengo:", free.map(t => ({ label: t, act: () => { draft.slot = t; nextStep(); } })).concat(list ? [{ label: "Ver todos", act: () => askHour("") }] : []));
+  return say(prefix + "Para el " + esc(dayLabel(draft.day)) + " tengo:", free.map(t => ({ label: t, act: () => { draft.slot = t; nextStep(); } })).concat(list ? [{ label: "Ver todos", act: () => { hourDay = null; askHour(""); } }] : []));
 }
 function gotName(txt){
   const n = txt.replace(/^(soy|me llamo|mi nombre es|a nombre de|es)\s+/i, "").replace(/[^\p{L}\s.'-]/gu, "").trim().slice(0, 40);
@@ -751,7 +759,7 @@ function showAlert(m){ alertBox.textContent = m; alertBox.classList.add("show");
 function hideAlert(){ alertBox.classList.remove("show"); }
 const fmt = s => Math.floor(s/60) + ":" + String(s%60).padStart(2, "0");
 function bubble(text, who){ $("trd").classList.add("has"); const b = document.createElement("div"); b.className = "bub " + who; b.textContent = text; trbox.appendChild(b); trbox.scrollTop = trbox.scrollHeight; }
-$("heroCta").addEventListener("click", e => { e.preventDefault(); $("voz").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); setTimeout(() => callBtn.focus({ preventScroll: true }), 500); });
+$("heroCta").addEventListener("click", e => { e.preventDefault(); $("voz").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); setTimeout(() => { callBtn.focus({ preventScroll: true }); start(); }, reduce ? 0 : 450); });
 
 let actx = null, ringTimer = null, ringNode = null;
 function audio(){ try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch (e) {} return actx; }
