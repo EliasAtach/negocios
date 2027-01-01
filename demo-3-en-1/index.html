@@ -299,9 +299,10 @@ h1 em,h2 em{font-style:italic;color:var(--sage)}
 .scard .sp{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
 .scard .sp b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
 .scard .sp span{font-size:12.5px;color:var(--muted)}
-.scard .sp i{margin-top:auto;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
-.scard.sel .sp i{background:var(--ink);border-color:var(--ink)}
-.scard.sel .sp i::before{content:"✓"}
+.scard .sp i{margin-top:auto;padding-top:10px;font-style:normal;font-size:13px;font-weight:600;color:var(--ink)}
+.scard .sp i{border:0}
+.scard .sp i{display:inline-block;margin-top:auto;border:1px solid var(--line2);border-radius:999px;padding:5px 12px}
+.scard.sel .sp i{background:var(--ink);border-color:var(--ink);color:#fff}
 .solo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px;font-size:14.5px;color:var(--muted)}
 .solo .sb{display:inline-flex;gap:16px}
 .solo button{font-size:14px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line2);padding:6px 0;min-height:36px}
@@ -499,15 +500,15 @@ footer{padding:40px 0 60px;font-size:13px;color:var(--faint);max-width:760px}
     <div class="sgrid" id="solo">
       <div class="scard" data-plan="agenda" role="button" tabindex="0" aria-pressed="false">
         <div><h4>Agenda</h4><p>Citas de todos los canales, desde la computadora o el celular.</p><p class="inst" data-inst="agenda"></p></div>
-        <div class="sp"><b data-price="agenda"></b><span>/mes</span><i aria-hidden="true"></i></div>
+        <div class="sp"><b data-price="agenda"></b><span>/mes</span><i aria-hidden="true">Elegir</i></div>
       </div>
       <div class="scard" data-plan="solo" data-solo="whatsapp" role="button" tabindex="0" aria-pressed="false">
         <div><h4>Asistente de WhatsApp</h4><p>Contesta, agenda y confirma por escrito. 300 conversaciones al mes.</p><p class="inst" data-inst="solo"></p></div>
-        <div class="sp"><b data-price="solo"></b><span>/mes</span><i aria-hidden="true"></i></div>
+        <div class="sp"><b data-price="solo"></b><span>/mes</span><i aria-hidden="true">Elegir</i></div>
       </div>
       <div class="scard" data-plan="solo" data-solo="voz" role="button" tabindex="0" aria-pressed="false">
         <div><h4>Recepcionista de voz</h4><p>Contesta las llamadas a toda hora y agenda. 150 minutos al mes.</p><p class="inst" data-inst="solo"></p></div>
-        <div class="sp"><b data-price="solo"></b><span>/mes</span><i aria-hidden="true"></i></div>
+        <div class="sp"><b data-price="solo"></b><span>/mes</span><i aria-hidden="true">Elegir</i></div>
       </div>
     </div>
     <p class="extra"><span>Sin costos ocultos. Si un mes pasa del límite: <b>$5 por minuto extra</b> y <b>$250 por cada 100 conversaciones extra</b>, más IVA. Le avisamos antes de llegar.</span></p>
@@ -1135,7 +1136,7 @@ $("segPay").querySelectorAll("button").forEach(b => b.addEventListener("click", 
 function calc(){
   pressGroup($("miniDos"), dosWhich); pressGroup($("miniUso"), uso); pressGroup($("segPay"), pay);
   document.querySelectorAll(".pcard").forEach(c => { const on = c.dataset.plan === plan; c.classList.toggle("sel", on); c.setAttribute("aria-pressed", on); c.querySelector(".pick span").textContent = on ? "Elegido" : "Elegir"; });
-  document.querySelectorAll(".scard").forEach(c => { const on = c.dataset.plan === plan && (!c.dataset.solo || c.dataset.solo === soloWhich); c.classList.toggle("sel", on); c.setAttribute("aria-pressed", on); });
+  document.querySelectorAll(".scard").forEach(c => { const on = c.dataset.plan === plan && (!c.dataset.solo || c.dataset.solo === soloWhich); c.classList.toggle("sel", on); c.setAttribute("aria-pressed", on); c.querySelector(".sp i").textContent = on ? "Elegido" : "Elegir"; });
   document.querySelectorAll("[data-price]").forEach(el => { const k = el.dataset.price; el.textContent = money(k === "solo" ? PRICES.voz : planPrice(k)); });
   document.querySelectorAll("[data-inst]").forEach(el => { const v = money(planInstall(el.dataset.inst)); el.innerHTML = pay === "anual" ? "Instalación <s>" + v + "</s><b>gratis</b> con plan anual" : "+ " + v + " de instalación única"; });
   const m = planPrice(plan), full = planInstall(plan), ins = pay === "mes" ? full : 0;
