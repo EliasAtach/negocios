@@ -37,7 +37,7 @@ img{display:block;max-width:100%}
 .clinic{font-size:14px;color:var(--muted);text-align:right}
 .clinic b{color:var(--ink);font-weight:600}
 
-.hero{display:grid;grid-template-columns:1fr;gap:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(30px,7.6vw,54px);line-height:1.08;letter-spacing:-.015em}
 h1 em{color:var(--teal);font-style:italic}
 .sub{color:var(--muted);font-size:17px;margin-top:10px;max-width:540px}
@@ -114,13 +114,41 @@ h1 em{color:var(--teal);font-style:italic}
 .notif{position:absolute;left:12px;right:12px;top:12px;z-index:5;display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:11px 13px;box-shadow:0 14px 36px rgba(20,32,28,.22);transform:translateY(-140%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
 .notif.show{transform:none;opacity:1}
 .notif .ic{flex:none;width:34px;height:34px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px}
-.notif .tx{font-size:14px;line-height:1.35}
-.notif .tx small{display:block;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.02em}
+.notif .tx{font-size:14px;line-height:1.35;min-width:0}
+.notif .tx small{display:block;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.02em}
 .rise{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
 @keyframes rise{to{opacity:1;transform:none}}
 .more{margin-top:8px}
 .who b,.who span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:480px){.status{min-width:58px;font-size:14px}.doc{width:52px;height:52px}}
+
+/* v4 */
+html,body{overflow-x:hidden}
+.who span .zona{display:inline}
+@media (max-width:560px){
+  .who span .zona{display:none}
+  .callhead{flex-wrap:wrap;row-gap:6px}
+  .status{order:3;flex-basis:100%;margin-left:0;text-align:center;min-width:0;height:22px;line-height:22px;font-size:15px}
+}
+.agenda{display:none;margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:10px 10px 12px;background:#fff;position:relative}
+.live .agenda,.has-cita .agenda{display:block;animation:pop .35s ease-out}
+.ag-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.ag-h b{font-size:14px}
+.ag-h span{font-size:13px;color:var(--teal);font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ag-h .livedot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.ag-grid{display:grid;grid-template-columns:32px repeat(6,minmax(0,1fr));gap:3px}
+.ag-grid .dh{font-size:12px;font-weight:600;color:var(--muted);text-align:center;line-height:1.15;padding-bottom:2px}
+.ag-grid .dh i{display:block;font-style:normal;color:var(--ink);font-size:13px}
+.ag-grid .tl{font-size:11px;color:var(--muted);display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.ag-grid .c{height:24px;border-radius:7px;border:1.5px dashed #cfe3dc;background:#fbfefd;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;min-width:0;overflow:hidden}
+.ag-grid .c.taken{border:0;background:#e9e4db}
+.ag-grid .c.off{border:0;background:repeating-linear-gradient(135deg,#f1ede6 0 4px,#fbf9f5 4px 8px)}
+.ag-grid .c.new{border:0;background:var(--teal);animation:slot .9s ease-out;box-shadow:0 0 0 3px rgba(15,110,95,.25)}
+@keyframes slot{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
+.ag-legend{display:flex;gap:12px;margin-top:8px;font-size:12px;color:var(--muted)}
+.ag-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.chip{position:absolute;z-index:6;background:var(--teal);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:4px 8px;white-space:nowrap;box-shadow:0 8px 20px rgba(15,110,95,.35);transition:transform .8s cubic-bezier(.5,0,.2,1),opacity .3s;pointer-events:none}
 /* Resto */
 .photo{border-radius:24px;overflow:hidden;position:relative;aspect-ratio:16/10;background:#ddd}
 .photo img{width:100%;height:100%;object-fit:cover}
@@ -136,7 +164,7 @@ footer{margin-top:22px;font-size:14px;color:var(--muted);line-height:1.5}
 
 @media (min-width:920px){
   .wrap{padding:28px 28px 64px}
-  .hero{grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+  .hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:auto 1fr;gap:44px;align-items:start}
   .callcol{position:sticky;top:24px;grid-row:1 / span 2;grid-column:2}
   .points{grid-template-columns:repeat(3,1fr);margin-top:36px}
   .next{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px 34px}
@@ -145,6 +173,7 @@ footer{margin-top:22px;font-size:14px;color:var(--muted);line-height:1.5}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
+  .rise{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
@@ -163,10 +192,10 @@ footer{margin-top:22px;font-size:14px;color:var(--muted);line-height:1.5}
 
     <div class="callcol">
       <div class="callcard rise" id="card" style="--d:.35s">
-        <div class="notif" id="notif" aria-hidden="true"><div class="ic">✓</div><div class="tx"><small>AGENDA DEL CONSULTORIO · AHORA</small><b>Nueva cita:</b> <span id="nTxt"></span></div></div>
+        <div class="notif" id="notif" aria-hidden="true"><div class="ic">✓</div><div class="tx"><small>AGENDA · AHORA</small><b>Nueva cita:</b> <span id="nTxt"></span></div></div>
         <div class="callhead">
           <img class="doc" src="img/doctora.jpg" alt="" width="120" height="120">
-          <div class="who"><b>Consultorio Dental</b><span>Dra. Mariana Ramírez · Polanco</span></div>
+          <div class="who"><b>Consultorio Dental</b><span>Dra. Mariana Ramírez<span class="zona"> · Polanco</span></span></div>
           <div class="status" id="status" aria-live="polite">Lista</div>
         </div>
         <div class="agent">
@@ -184,11 +213,17 @@ footer{margin-top:22px;font-size:14px;color:var(--muted);line-height:1.5}
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="transform:rotate(135deg)"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
             <span id="hangTxt">Colgar</span>
           </button>
-          <p class="tip">Pruebe decir: <b>«Quiero una cita el martes en la tarde»</b></p>
+          <p class="tip" id="tip">Pruebe decir: <b>«Quiero una cita el martes en la tarde»</b></p>
           <p class="note" id="note">Es una demostración: <b>use un nombre y un teléfono inventados</b>. Su celular le pedirá permiso para el micrófono; toque «Permitir».</p>
         </div>
 
         <div class="alert" id="alert" role="alert"></div>
+        <div class="agenda" id="agenda" aria-label="Agenda del consultorio">
+          <div class="ag-h"><b>Agenda del consultorio</b><span class="livedot">en vivo</span></div>
+          <div class="ag-grid" id="agGrid"></div>
+          <div class="ag-legend"><span><i style="border:1.5px dashed #cfe3dc;background:#fbfefd"></i>Libre</span><span><i style="background:#e9e4db"></i>Ocupado</span><span><i style="background:var(--teal)"></i>Su cita</span></div>
+        </div>
+
 
         <div class="summary" id="summary" aria-live="polite">
           <h3>Cita anotada en la agenda</h3>
@@ -283,10 +318,97 @@ function beep(freq, start, dur, vol){
   g.gain.setValueAtTime(vol, a.currentTime + start + dur - 0.05);
   g.gain.linearRampToValueAtTime(0, a.currentTime + start + dur);
   o.connect(g).connect(a.destination); o.start(a.currentTime + start); o.stop(a.currentTime + start + dur + 0.05);
+  return { o, g };
 }
-function ringStart(){ ringStop(); beep(425, 0, 1, 0.08); ringTimer = setInterval(() => beep(425, 0, 1, 0.08), 4000); }
-function ringStop(){ clearInterval(ringTimer); ringTimer = null; }
+let ringNode = null;
+function ringStart(){ ringStop(); ringNode = beep(425, 0, 1, 0.08); ringTimer = setInterval(() => { ringNode = beep(425, 0, 1, 0.08); }, 4000); }
+function ringStop(){
+  clearInterval(ringTimer); ringTimer = null;
+  const n = ringNode; ringNode = null;
+  if (n && actx) {
+    try {
+      const t = actx.currentTime;
+      n.g.gain.cancelScheduledValues(t); n.g.gain.setValueAtTime(n.g.gain.value, t);
+      n.g.gain.linearRampToValueAtTime(0, t + 0.03); n.o.stop(t + 0.04);
+    } catch (e) {}
+  }
+}
 function ding(){ beep(880, 0, 0.14, 0.09); beep(1320, 0.13, 0.22, 0.07); }
+
+/* ---- Agenda de la demo: próximos 6 días hábiles, horarios fijos ---- */
+const SLOTS = ["9:30","11:00","12:00","16:00","17:30"], SAT = ["9:30","11:00"];
+const DN = ["dom","lun","mar","mié","jue","vie","sáb"];
+const FEST = ["1-1","2-1","3-15","3-25","3-26","5-1","9-16","11-15","12-25"]; // mes-día cerrados (2027)
+const grid = $("agGrid");
+let days = [], cells = {};
+function cdmxNow(){ const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Mexico_City" })); return d; }
+function buildAgenda(){
+  grid.innerHTML = ""; cells = {}; days = [];
+  const now = cdmxNow(), d = new Date(now);
+  while (days.length < 6) {
+    const md = (d.getMonth()+1) + "-" + d.getDate();
+    const lateToday = d.toDateString() === now.toDateString() && now.getHours()*60 + now.getMinutes() >= (d.getDay() === 6 ? 11*60 : 17*60+30);
+    if (d.getDay() !== 0 && !FEST.includes(md) && !lateToday) days.push(new Date(d));
+    d.setDate(d.getDate() + 1);
+  }
+  grid.appendChild(document.createElement("span"));
+  days.forEach(x => { const h = document.createElement("div"); h.className = "dh"; h.innerHTML = DN[x.getDay()] + "<i>" + x.getDate() + "</i>"; grid.appendChild(h); });
+  SLOTS.forEach((t, r) => {
+    const tl = document.createElement("div"); tl.className = "tl"; tl.textContent = t; grid.appendChild(tl);
+    days.forEach((x, c) => {
+      const cell = document.createElement("div"); cell.className = "c";
+      const [hh, mm] = t.split(":").map(Number);
+      const past = x.toDateString() === now.toDateString() && (hh*60+mm) <= now.getHours()*60 + now.getMinutes();
+      if ((x.getDay() === 6 && !SAT.includes(t)) || past) cell.classList.add("off");
+      else if ((((x.getDate()+1)*37 + r*53 + c*29 + r*c*11) % 100) < 36) cell.classList.add("taken");
+      grid.appendChild(cell); cells[c + "|" + t] = cell;
+    });
+  });
+}
+function norm(x){ return String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+const WD = { domingo:0, lunes:1, martes:2, miercoles:3, jueves:4, viernes:5, sabado:6 };
+const NUM = { una:1, uno:1, dos:2, tres:3, cuatro:4, cinco:5, seis:6, siete:7, ocho:8, nueve:9, diez:10, once:11, doce:12 };
+function findDay(txt){
+  const t = norm(txt), now = cdmxNow();
+  if (/pasado manana/.test(t)) { const d = new Date(now); d.setDate(d.getDate()+2); return days.findIndex(x => x.toDateString() === d.toDateString()); }
+  for (const k in WD) if (t.includes(k)) return days.findIndex(x => x.getDay() === WD[k]);
+  if (/\bmanana\b/.test(t) && !/de la manana/.test(t)) { const d = new Date(now); d.setDate(d.getDate()+1); return days.findIndex(x => x.toDateString() === d.toDateString()); }
+  if (/\bhoy\b/.test(t)) return days.findIndex(x => x.toDateString() === now.toDateString());
+  const m = t.match(/\b(\d{1,2})\b/); if (m) return days.findIndex(x => x.getDate() === +m[1]);
+  return -1;
+}
+function findHour(txt){
+  const t = norm(txt); let h = null, mi = 0;
+  const m = t.match(/(\d{1,2})(?:[:.](\d{2}))?/);
+  if (m) { h = +m[1]; mi = m[2] ? +m[2] : 0; }
+  else { for (const k in NUM) if (new RegExp("\\b" + k + "\\b").test(t)) { h = NUM[k]; break; } }
+  if (h === null) return null;
+  if (/media/.test(t)) mi = 30;
+  if (h < 12 && (/tarde|noche|pm|p\.m/.test(t) || h <= 7)) h += 12;
+  const want = h*60 + mi;
+  let best = null, bd = 1e9;
+  SLOTS.forEach(s => { const [a, b] = s.split(":").map(Number); const dd = Math.abs(a*60+b - want); if (dd < bd) { bd = dd; best = s; } });
+  return best;
+}
+function placeCita(p){
+  const col = findDay(p.dia);
+  const slot = findHour(p.hora);
+  const cell = col >= 0 && slot ? cells[col + "|" + slot] : null;
+  if (!cell) return;
+  const ini = String(p.nombre || "P").trim().split(/\s+/).slice(0,2).map(w => w[0]).join("").toUpperCase();
+  const fill = () => { cell.className = "c new"; cell.textContent = ini; };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { fill(); return; }
+  const chip = document.createElement("div"); chip.className = "chip"; chip.textContent = ini + " · " + slot;
+  card.appendChild(chip);
+  const cr = card.getBoundingClientRect(), nr = notif.getBoundingClientRect(), tr2 = cell.getBoundingClientRect();
+  chip.style.left = (nr.left - cr.left + 52) + "px"; chip.style.top = (nr.top - cr.top + 30) + "px";
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const cw = chip.getBoundingClientRect();
+    chip.style.transform = "translate(" + (tr2.left + tr2.width/2 - cw.left - cw.width/2) + "px," + (tr2.top + tr2.height/2 - cw.top - cw.height/2) + "px) scale(.6)";
+  }));
+  setTimeout(() => { fill(); chip.style.opacity = "0"; setTimeout(() => chip.remove(), 300); }, 850);
+}
 
 async function loadLib(){
   if (Conversation) return Conversation;
@@ -304,7 +426,7 @@ function loop(){
   const now = Date.now();
   bars.forEach((b, i) => {
     const shape = 0.35 + Math.abs(Math.sin(now/190 + i*0.65)) * 0.65;
-    const h = 5 + lvl * 26 * shape + (speaking ? 2 : 0);
+    const h = 5 + lvl * 45 * shape + (speaking ? 2 : 0);
     b.style.height = Math.min(30, h).toFixed(1) + "px";
   });
   raf = requestAnimationFrame(loop);
@@ -343,7 +465,9 @@ async function start(){
   callBtn.disabled = true; callBtn.classList.remove("pulse");
   hideAlert();
   tr.innerHTML = ""; card.classList.remove("has-msgs");
-  summary.classList.remove("show"); notif.classList.remove("show");
+  summary.classList.remove("show"); notif.classList.remove("show"); card.classList.remove("has-cita");
+  buildAgenda();
+  $("tip").innerHTML = "Pruebe decir: <b>«Quiero una cita el martes en la tarde»</b>";
   card.classList.add("busy");
   $("hangTxt").textContent = "Cancelar";
   status.textContent = "Llamando…";
@@ -394,10 +518,12 @@ async function start(){
           $("sCuando").textContent = cuando;
           $("sTel").textContent = p.telefono || "—";
           $("nTxt").textContent = (p.nombre || "Paciente") + " · " + (p.tratamiento || "") + " · " + cuando;
-          summary.classList.add("show");
+          summary.classList.add("show"); card.classList.add("has-cita");
           notif.classList.add("show"); ding();
-          setTimeout(() => notif.classList.remove("show"), 5000);
-          summary.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          $("tip").innerHTML = "Cita lista. Puede preguntar otra cosa o <b>despedirse</b>.";
+          $("agenda").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          setTimeout(() => placeCita(p), 450);
+          setTimeout(() => { notif.classList.remove("show"); summary.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 4000);
           return "Cita registrada.";
         }
       },
@@ -458,7 +584,7 @@ hangBtn.addEventListener("click", () => {
   if (card.classList.contains("live") && conv) { userEnded = true; conv.endSession(); }
   else cancelAttempt("Llamar ahora", "Lista");
 });
-window.addEventListener("pagehide", () => { attempt++; if (conv) conv.endSession(); });
+window.addEventListener("pagehide", () => cancelAttempt("Llamar ahora", "Lista"));
 </script>
 </body>
 </html>
