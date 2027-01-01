@@ -294,9 +294,9 @@ h1 em,h2 em{font-style:italic;color:var(--sage)}
 .order .tot small{font-family:var(--sans);font-size:14px;color:var(--muted)}
 .order p{font-size:14.5px;color:var(--muted);margin-top:6px}
 .order .what{font-size:15px;color:var(--ink);font-weight:500;margin-top:8px}
-.btn-wa{background:#1fa855;color:#fff;box-shadow:0 16px 34px -16px rgba(31,168,85,.9);width:100%;text-align:center;padding:0 16px;white-space:nowrap;font-size:15.5px}
+.btn-wa{background:#15803d;color:#fff;box-shadow:0 16px 34px -16px rgba(31,168,85,.9);width:100%;text-align:center;padding:0 16px;white-space:nowrap;font-size:15.5px}
 @media (min-width:920px){.btn-wa{width:auto;white-space:nowrap}}
-.btn-wa:hover{background:#1b9a4d}
+.btn-wa:hover{background:#116b33}
 .btn-wa svg{width:20px;height:20px}
 .order .fine{font-size:12.5px;color:var(--faint);margin-top:8px;text-align:center}
 .ask{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;border-radius:26px;padding:22px 24px;background:var(--champ-soft)}
@@ -307,7 +307,7 @@ h1 em,h2 em{font-style:italic;color:var(--sage)}
 .mbar.show{transform:none}
 .mbar b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1}
 .mbar span{font-size:12.5px;color:#a9b5b0}
-.mbar a{flex:none;background:#1fa855;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;border-radius:999px;padding:0 18px;min-height:46px;display:inline-flex;align-items:center}
+.mbar a{flex:none;background:#15803d;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;border-radius:999px;padding:0 18px;min-height:46px;display:inline-flex;align-items:center}
 @media (min-width:920px){.mbar{display:none}}
 footer{padding:40px 0 60px;font-size:13px;color:var(--faint);max-width:760px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -1117,7 +1117,7 @@ function calc(){
     "\nTotal: " + money(m) + " al mes + IVA, " + (pay === "anual" ? "plan anual con instalación gratis." : "mes a mes con instalación de " + money(ins) + " + IVA.") +
     "\n¿Me ayudan con los siguientes pasos?";
   $("waBtn").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(txt);
-  $("mbTot").textContent = money(m) + " /mes"; $("mbName").textContent = planName() + " · + IVA";
+  $("mbTot").textContent = money(m) + " /mes"; $("mbName").textContent = planName() + " · más IVA";
 }
 { let inPlans = false, orderSeen = false; const mb = $("mbar");
   const upd = () => { const on = inPlans && !orderSeen; mb.classList.toggle("show", on); mb.setAttribute("aria-hidden", !on); };
